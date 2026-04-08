@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home page - Shri Datt Events</title>
+</head>
+<body>
+    {% extends 'events/base.html' %}
+{% load static %}
+
+{% block title %}Home - Shri Datt Events{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Welcome to Shri Datt Events</h1>
+                <p class="lead mb-4">Creating unforgettable moments for your special occasions. From weddings to corporate events, we make every celebration extraordinary.</p>
+                <a href="{% url 'gallery' %}" class="btn btn-light btn-lg me-3">Explore Gallery</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'book_custom_event' %}" class="btn btn-outline-light btn-lg">Book Your Event</a>
+                {% endif %}
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&h=400&fit=crop" alt="Event Celebration" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col">
+                <h2 class="display-5 fw-bold">How Our Event Planning Works</h2>
+                <p class="lead text-muted">Submit your event requirements and our team will handle everything from planning to execution.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-pencil-square text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Share Your Vision</h5>
+                        <p class="card-text text-muted">Tell us your event goals, guest count, date preferences, and style.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-people-fill text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">We Plan Everything</h5>
+                        <p class="card-text text-muted">Our team creates a tailored event plan, vendor recommendations, and budget guidance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-check2-circle text-primary" style="font-size: 3rem;"></i>
+                        <h5 class="card-title mt-3">Enjoy the Day</h5>
+                        <p class="card-text text-muted">Relax while we deliver a seamless and memorable event for you and your guests.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            {% if user.is_authenticated %}
+            <a href="{% url 'book_custom_event' %}" class="btn btn-primary btn-lg">Submit Your Event Request</a>
+            {% else %}
+            <a href="{% url 'login' %}?next={% url 'book_custom_event' %}" class="btn btn-primary btn-lg">Log in to Submit Request</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Preview -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col">
+                <h2 class="display-5 fw-bold">Our Gallery</h2>
+                <p class="lead text-muted">Take a glimpse at our past successful events</p>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-3 col-6">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=300&h=200&fit=crop" alt="Event 1" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1464047736614-af63643285bf?w=300&h=200&fit=crop" alt="Event 2" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=300&h=200&fit=crop" alt="Event 3" class="img-fluid">
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=300&h=200&fit=crop" alt="Event 4" class="img-fluid">
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'gallery' %}" class="btn btn-outline-primary">View Full Gallery</a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+    <div class="container text-center">
+        <h2 class="display-5 fw-bold mb-4">Ready to Plan Your Event?</h2>
+        <p class="lead mb-4">Contact us today to discuss your event requirements and let us create something magical for you.</p>
+        <a href="mailto:info@shridattevents.com" class="btn btn-light btn-lg me-3">
+            <i class="bi bi-envelope"></i> Get in Touch
+        </a>
+        <a href="tel:+15551234567" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-phone"></i> Call Now
+        </a>
+    </div>
+</section>
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,94 @@
+{% extends 'events/base.html' %}
+
+{% block title %}{{ event.title }} - Event Details{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h1 class="card-title display-4 mb-4">{{ event.title }}</h1>
+
+                    {% if event.image %}
+                    <img src="{{ event.image.url }}" alt="{{ event.title }}" class="img-fluid rounded mb-4" style="max-height: 400px; width: 100%; object-fit: cover;">
+                    {% endif %}
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5><i class="bi bi-tag text-primary"></i> Package</h5>
+                            <p class="lead">{{ event.title }}</p>
+                        </div>
+                        {% if event.base_price %}
+                        <div class="col-md-6">
+                            <h5><i class="bi bi-cash text-primary"></i> Starting Price</h5>
+                            <p class="lead">${{ event.base_price }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <h3 class="mb-3">Package Details</h3>
+                    <p class="fs-5">{{ event.description }}</p>
+
+                    {% if user.is_authenticated %}
+                    <div class="mt-4">
+                        <a href="{% url 'book_custom_event' %}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-calendar-plus"></i> Book This Package
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info mt-4">
+                        <i class="bi bi-info-circle"></i> Please <a href="{% url 'login' %}?next={% url 'event_detail' event.id %}" class="alert-link">login</a> to book this event package.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Event Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <strong>Date:</strong><br>
+                        {{ event.date|date:"l, F j, Y" }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Time:</strong><br>
+                        6:00 PM - 11:00 PM
+                    </div>
+                    <div class="mb-3">
+                        <strong>Location:</strong><br>
+                        {{ event.location }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Category:</strong><br>
+                        Special Event
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-share"></i> Share This Event</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-facebook"></i> Facebook
+                        </a>
+                        <a href="#" class="btn btn-outline-info btn-sm">
+                            <i class="bi bi-twitter"></i> Twitter
+                        </a>
+                        <a href="#" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-instagram"></i> Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

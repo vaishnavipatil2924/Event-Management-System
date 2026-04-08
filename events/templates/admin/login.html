@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Admin login" %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white text-center">
+                    <h1 class="h4 mb-0">Administrator Login</h1>
+                    <p class="mb-0">Use your admin credentials to access the control panel.</p>
+                </div>
+                <div class="card-body">
+                    {% if form.errors %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ form.errors|striptags }}
+                    </div>
+                    {% endif %}
+                    <form action="{% url 'admin:login' %}" method="post" id="login-form">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label">{% trans "Username" %}</label>
+                            {{ form.username }}
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_password" class="form-label">{% trans "Password" %}</label>
+                            {{ form.password }}
+                        </div>
+                        {% if next %}
+                        <input type="hidden" name="next" value="{{ next }}" />
+                        {% endif %}
+                        <button type="submit" class="btn btn-primary w-100">{% trans "Log in" %}</button>
+                    </form>
+                </div>
+                <div class="card-footer text-center text-muted">
+                    <small>{% trans "This page is for site administrators only." %}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
