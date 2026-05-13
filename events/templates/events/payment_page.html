@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f8f9fa;
+        }
+        .payment-card {
+            width: min(520px, 90%);
+            background: #fff;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 20px 55px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .payment-card h2 {
+            margin-bottom: 8px;
+        }
+        .payment-card p {
+            color: #555;
+            margin-bottom: 24px;
+        }
+        .payment-card button {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            padding: 14px 26px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .payment-card button:hover {
+            background: #0b5ed7;
+        }
+        #payment-status {
+            margin-top: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+<div class="payment-card">
+    <h2>{{ payment_label }} for Your Event</h2>
+    <p>₹{{ event.next_payment_amount }} due for "{{ event.title }}"</p>
+    <form id="payment-form">{% csrf_token %}</form>
+    <button id="rzp-button1">Pay ₹{{ event.next_payment_amount }}</button>
+    <p id="payment-status"></p>
+</div>
+
+<script>
+    const csrfToken = document.querySelector('input[name="csrfmiddlewaretoken"]').value;
+    const verifyUrl = "{% url 'verify_payment' event.id %}";
+
+    const options = {
+        key: "{{ razorpay_key }}",
+        amount: "{{ payment.amount }}",
+        currency: "INR",
+        name: "Shri Datt Events",
+        description: "{{ payment_label }}",
+        order_id: "{{ payment.id }}",
+        handler: async function(response) {
+            const status = document.getElementById('payment-status');
+            status.textContent = 'Verifying payment...';
+            const payload = {
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_signature: response.razorpay_signature
+            };
+            const result = await fetch(verifyUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken
+                },
+                body: JSON.stringify(payload)
+            });
+            const data = await result.json();
+            if (data.success) {
+                status.textContent = 'Payment successful! Redirecting...';
+                window.location.href = data.redirect_url;
+            } else {
+                status.textContent = data.error || 'Payment verification failed. Please try again.';
+            }
+        },
+        theme: {
+            color: "#3399cc"
+        }
+    };
+
+    const rzp1 = new Razorpay(options);
+    document.getElementById('rzp-button1').onclick = function(e) {
+        e.preventDefault();
+        rzp1.open();
+    };
+    window.onload = function() {
+        document.getElementById('rzp-button1').click();
+    };
+</script>
+</body>
+</html>

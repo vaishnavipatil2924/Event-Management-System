@@ -1,5 +1,6 @@
+
 from django.contrib import admin
-from .models import Event, Booking, Gallery, CustomEvent
+from .models import Event, Booking, Gallery, CustomEvent, Feedback
 from django.utils import timezone
 from django.contrib import messages
 
@@ -10,7 +11,6 @@ class EventAdmin(admin.ModelAdmin):
     list_filter = ('base_price',)
     search_fields = ('title', 'description')
     readonly_fields = ('id',)
-
 
 @admin.register(Booking)
 class BookingAdmin(admin.ModelAdmin):
@@ -28,7 +28,8 @@ class GalleryAdmin(admin.ModelAdmin):
     readonly_fields = ('uploaded_at',)
     fieldsets = (
         ('Image Info', {
-            'fields': ('title', 'image')
+            'fields': ('title', 'image','video'),
+            'description': 'Upload an image or video for the gallery. You can also provide a title for better organization.'
         }),
         ('Event Association', {
             'fields': ('event_type',),
@@ -61,7 +62,16 @@ class CustomEventAdmin(admin.ModelAdmin):
             'fields': ('location_preference', 'special_requirements', 'contact_number')
         }),
         ('Admin Actions', {
-            'fields': ('status', 'admin_notes', 'admin_response_at'),
+            'fields': (
+                'status',
+                'total_amount',
+                'advance_amount',
+                'mid_payment_amount',
+                'final_payment_amount',
+                'payment_status',
+                'admin_notes',
+                'admin_response_at'
+            ),
             'classes': ('collapse',)
         }),
     )
@@ -105,4 +115,12 @@ class CustomEventAdmin(admin.ModelAdmin):
         if change and 'status' in form.changed_data:
             obj.admin_response_at = timezone.now()
         super().save_model(request, obj, form, change)
+
+
+@admin.register(Feedback)
+class FeedbackAdmin(admin.ModelAdmin):
+    list_display = ('custom_event', 'user', 'rating', 'submitted_at')
+    list_filter = ('rating', 'submitted_at')
+    search_fields = ('custom_event__title', 'user__username', 'comments')
+    readonly_fields = ('submitted_at',)
 

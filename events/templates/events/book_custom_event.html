@@ -10,7 +10,7 @@
             <div class="card shadow">
                 <div class="card-header bg-primary text-white text-center">
                     <h3 class="mb-0">
-                        <i class="bi bi-plus-circle"></i> Submit Your Custom Event Request
+                        <i class="bi bi-plus-circle"></i> Submit Your Event Request
                     </h3>
                 </div>
                 <div class="card-body">
@@ -26,11 +26,29 @@
                                 <label for="{{ form.title.id_for_label }}" class="form-label">Event Title *</label>
                                 {{ form.title }}
                             </div>
-                            <div class="col-md-6">
-                                <label for="{{ form.event_type.id_for_label }}" class="form-label">Event Type</label>
-                                {{ form.event_type }}
+                            <div class="form-group col-md-4">
+                              <label for="inputState">Event Type</label>
+                              <select  id="inputState" class="form-control">
+                                <option selected>Choose...</option>
+                                <option>Wedding Event</option>
+                                <option>Birthday Party</option>
+                                <option>Corporate Event</option>
+                                <option>Anniversary Celebration</option>
+                                <option>Baby Shower</option>
+                                <option>Housewarming (Griha Pravesh)</option>
+                                <option>Haldi Ceremony</option>
+                                <option>Mehndi Ceremony</option>
+                                <option>Sangeet Ceremony</option>
+                                <option>Engagement Ceremony</option>
+                                <option>Personal / Family Events</option>
+                                <option>Welcoming Ceremony</option>
+                                <option> Educational Event</option>
+                                <option>Religious Ceremony</option>
+                                <option>corporate event</option>
+                                <option>Other</option>
+                              </select>
+
                             </div>
-                        </div>
 
                         <div class="mb-3 mt-3">
                             <label for="{{ form.description.id_for_label }}" class="form-label">Event Description *</label>
@@ -91,7 +109,7 @@
                         {% endif %}
 
                         <div class="d-grid mt-3">
-                            <button type="submit" class="btn btn-primary btn-lg">
+                            <button type="submit" class="btn btn-primary btn-lg" >
                                 <i class="bi bi-send"></i> Submit Event Request
                             </button>
                         </div>

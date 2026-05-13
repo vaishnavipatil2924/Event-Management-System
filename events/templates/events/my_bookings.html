@@ -1,3 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>my bookings</title>
+</head>
+<body>
 {% extends 'events/base.html' %}
 
 {% block title %}My Bookings - Shri Datt Events{% endblock %}
@@ -50,9 +59,15 @@
                                         </small>
                                     </div>
                                     {% if custom_event.status == 'pending' %}
-                                        <span class="badge bg-warning">Pending Review</span>
-                                    {% elif custom_event.status == 'approved' %}
-                                        <span class="badge bg-success">Approved</span>
+                                        <span class="badge bg-warning">Request Sent</span>
+                                    {% elif custom_event.status == 'approved' and custom_event.payment_status == 'not_paid' %}
+                                        <span class="badge bg-info">Approved - Awaiting Advance Payment</span>
+                                    {% elif custom_event.status == 'confirmed' and custom_event.payment_status == 'advance_paid' %}
+                                        <span class="badge bg-success">Advance Paid — Event Confirmed</span>
+                                    {% elif custom_event.status == 'confirmed' and custom_event.payment_status == 'mid_paid' %}
+                                        <span class="badge bg-primary">Partially Paid — Final Payment Pending</span>
+                                    {% elif custom_event.status == 'completed' and custom_event.payment_status == 'completed' %}
+                                        <span class="badge bg-dark">Completed</span>
                                     {% elif custom_event.status == 'rejected' %}
                                         <span class="badge bg-danger">Rejected</span>
                                     {% elif custom_event.status == 'modified' %}
@@ -65,6 +80,43 @@
                                             <strong>Admin Notes:</strong> {{ custom_event.admin_notes }}
                                         </small>
                                     </div>
+                                    {% endif %}
+
+                                    {% if custom_event.status == 'approved' or custom_event.status == 'confirmed' %}
+                                        {% if custom_event.payment_status != 'completed' and custom_event.next_payment_amount %}
+                                        <div class="mt-3">
+                                            <p class="mb-2 text-muted">{{ custom_event.next_payment_label }} due: <strong>₹{{ custom_event.next_payment_amount }}</strong></p>
+                                            <a href="{% url 'create_payment' custom_event.id %}" class="btn btn-success btn-sm w-100">
+                                                💳 {{ custom_event.next_payment_label }} ₹{{ custom_event.next_payment_amount }}
+                                            </a>
+                                        </div>
+                                        {% endif %}
+                                    {% endif %}
+                                    {% if custom_event.payment_status == 'completed' %}
+                                    <div class="mt-3">
+                                        <p class="mb-2 text-success"><strong>All payments completed.</strong> Thank you for choosing Shri Datt Events.</p>
+                                    </div>
+                                    {% if custom_event.feedback_obj %}
+                                    <div class="mt-3 p-3 bg-light rounded">
+                                        <h6 class="mb-2">Your Feedback</h6>
+                                        <div class="mb-2">
+                                            {% for i in "12345" %}
+                                                {% if forloop.counter <= custom_event.feedback_obj.rating %}
+                                                    <span class="text-warning">★</span>
+                                                {% else %}
+                                                    <span class="text-muted">☆</span>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                        <p class="mb-0 text-muted">{{ custom_event.feedback_obj.comments }}</p>
+                                    </div>
+                                    {% else %}
+                                    <div class="mt-3">
+                                        <a href="{% url 'submit_feedback' custom_event.id %}" class="btn btn-outline-primary btn-sm w-100">
+                                            ⭐ Submit Feedback
+                                        </a>
+                                    </div>
+                                    {% endif %}
                                     {% endif %}
                                 </div>
                             </div>
@@ -87,3 +139,5 @@
     </div>
 </div>
 {% endblock %}
+</body>
+</html>

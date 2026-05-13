@@ -5,8 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home page - Shri Datt Events</title>
 </head>
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/918530842924?text=Hello%20Shri%20Datt%20Events,%20I%20want%20to%20book%20an%20event"
+   class="whatsapp-float"
+   target="_blank">
+   <i class="bi bi-whatsapp"></i>
+</a>
+
+<style>
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.whatsapp-float:hover {
+    background-color: #20b954;
+}
+</style>
 <body>
-    {% extends 'events/base.html' %}
+{% extends 'events/base.html' %}
 {% load static %}
 
 {% block title %}Home - Shri Datt Events{% endblock %}
@@ -17,7 +48,7 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6">
-                <h1 class="display-4 fw-bold mb-4">Welcome to Shri Datt Events</h1>
+                <h1 class="display-4 fw-bold mb-4">Welcome to Shri Datt Events, Bisur</h1>
                 <p class="lead mb-4">Creating unforgettable moments for your special occasions. From weddings to corporate events, we make every celebration extraordinary.</p>
                 <a href="{% url 'gallery' %}" class="btn btn-light btn-lg me-3">Explore Gallery</a>
                 {% if user.is_authenticated %}
@@ -79,6 +110,46 @@
     </div>
 </section>
 
+<!-- Customer Feedback Preview -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col">
+                <h2 class="display-5 fw-bold">Customer Feedback</h2>
+                <p class="lead text-muted">See what customers are saying after their completed events.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% if feedbacks %}
+                {% for feedback in feedbacks %}
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ feedback.custom_event.title }}</h5>
+                            <div class="mb-3">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= feedback.rating %}
+                                        <span class="text-warning">★</span>
+                                    {% else %}
+                                        <span class="text-muted">☆</span>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <p class="card-text text-muted">{{ feedback.comments|truncatechars:120 }}</p>
+                            <p class="small text-secondary mb-0">Reviewed on {{ feedback.submitted_at|date:'F j, Y' }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12">
+                    <div class="alert alert-secondary text-center">No feedback available yet. Be the first to share your experience.</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
 <!-- Gallery Preview -->
 <section class="py-5 bg-light">
     <div class="container">
@@ -124,11 +195,46 @@
         <a href="mailto:info@shridattevents.com" class="btn btn-light btn-lg me-3">
             <i class="bi bi-envelope"></i> Get in Touch
         </a>
-        <a href="tel:+15551234567" class="btn btn-outline-light btn-lg">
+        <a href="tel:+91 8530842924" class="btn btn-outline-light btn-lg">
             <i class="bi bi-phone"></i> Call Now
         </a>
     </div>
 </section>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/918530842924?text=Hi%20I%20am%20interested%20in%20your%20event%20services"
+   class="whatsapp-float"
+   target="_blank">
+   <i class="bi bi-whatsapp"></i>
+</a>
+
+<style>
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 28px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.whatsapp-float:hover {
+    background-color: #1ebe5d;
+    transform: scale(1.1);
+}
+</style>
+
 {% endblock %}
 </body>
 </html>

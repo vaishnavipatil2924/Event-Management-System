@@ -7,7 +7,7 @@
 <div class="container py-5">
     <div class="row">
         <div class="col-12 text-center mb-5">
-            <h1 class="display-4 fw-bold">Attended Events </h1>
+            <h1 class="display-4 fw-bold" style="font-family: serif;" >Attended Events </h1>
             <p class="lead text-muted">Discover the perfect celebration for your special moments</p>
         </div>
     </div>
@@ -22,10 +22,25 @@
                         <div class="carousel-inner">
                             {% for image in event_data.images %}
                             <div class="carousel-item {% if forloop.first %}active{% endif %}">
-                                <img src="{{ image.image.url }}" class="d-block w-100" alt="{{ image.title }}" style="height: 200px; object-fit: cover;">
+
+                                {% if image.image %}
+                                    <img src="{{ image.image.url }}" class="d-block w-100" alt="{{ image.title }}" style="height: 200px; object-fit: cover;">
+                                
+                                {% elif image.video %}
+                                    <video class="d-block w-100" style="height: 200px; object-fit: cover;" controls>
+                                        <source src="{{ image.video.url }}" type="video/mp4">
+                                    </video>
+                                
+                                {% else %}
+                                    <div class="bg-light text-center py-5">
+                                        <p>No media</p>
+                                    </div>
+                                {% endif %}
+
                             </div>
                             {% endfor %}
                         </div>
+
                         {% if event_data.images|length > 1 %}
                         <button class="carousel-control-prev" type="button" data-bs-target="#carousel{{ event_data.event.id }}" data-bs-slide="prev">
                             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -38,10 +53,12 @@
                         {% endif %}
                     </div>
                 </div>
-                {% elif event_data.event.image %}
+
+                {% elif event_data.event.image and event_data.event.image.url %}
                 <div class="card-header p-0">
                     <img src="{{ event_data.event.image.url }}" class="d-block w-100" alt="{{ event_data.event.title }}" style="height: 200px; object-fit: cover;">
                 </div>
+
                 {% else %}
                 <div class="card-header bg-light text-center py-4">
                     <i class="bi bi-camera-fill text-muted" style="font-size: 3rem;"></i>
@@ -62,6 +79,7 @@
                 </div>
             </div>
         </div>
+
         {% empty %}
         <div class="col-12 text-center">
             <div class="alert alert-info">

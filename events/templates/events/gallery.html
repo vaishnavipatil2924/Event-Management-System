@@ -5,9 +5,9 @@
 {% block content %}
 <div class="container py-5">
     <div class="row">
-        <div class="col-12 text-center mb-5">
-            <h1 class="display-4 fw-bold">
-                <i class="bi bi-images text-primary"></i> Our Gallery
+        <div class="col-12 text-center mb-5" >
+            <h1 class="display-4 bold" style="font-family: serif;"  >
+                <i class="bi bi-images text-primary" ></i> Work Gallery
             </h1>
             <p class="lead text-muted">Capturing the magic and beauty of our memorable events</p>
         </div>
@@ -18,14 +18,24 @@
         {% for image in images %}
         <div class="col-lg-4 col-md-6">
             <div class="gallery-item card shadow cursor-pointer" onclick="openLightbox(this)" style="cursor: pointer;">
-                <img src="{{ image.image.url }}" alt="{{ image.title }}" class="card-img-top" style="height: 250px; object-fit: cover;">
+                
                 <div class="card-body">
                     <h5 class="card-title">{{ image.title }}</h5>
-                    {% if image.event %}
-                    <p class="card-text text-muted small">
-                        <i class="bi bi-calendar-event"></i> {{ image.event.title }}
-                    </p>
+
+                    {% if image.image and image.image.name %}
+                        <img src="{{ image.image.url }}" class="card-img-top" style="height:250px; object-fit:cover;">
+                    
+                    {% elif image.video and image.video.name %}
+                        <video class="card-img-top" controls style="height:250px; object-fit:cover;">
+                            <source src="{{ image.video.url }}" type="video/mp4">
+                        </video>
+                    
+                    {% else %}
+                        <div class="bg-light text-center py-5">
+                            <p>No media</p>
+                        </div>
                     {% endif %}
+
                     <p class="card-text text-muted small">
                         <i class="bi bi-calendar"></i> {{ image.uploaded_at|date:"M j, Y" }}
                     </p>
@@ -34,6 +44,7 @@
         </div>
         {% endfor %}
     </div>
+
     {% else %}
     <div class="text-center py-5">
         <i class="bi bi-images text-muted" style="font-size: 4rem;"></i>
@@ -46,16 +57,17 @@
     {% endif %}
 </div>
 
-<!-- Lightbox Modal for Gallery Images -->
+<!-- Lightbox Modal -->
 <div class="modal fade" id="galleryModal" tabindex="-1">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="galleryModalLabel">Gallery Image</h5>
+                <h5 class="modal-title">Gallery Image</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body text-center">
-                <img id="modalImage" src="" alt="" class="img-fluid">
+                <img id="modalImage" src="" class="img-fluid" style="display:none;">
+                <video id="modalVideo" controls class="img-fluid" style="display:none;"></video>
                 <p class="mt-3" id="modalCaption"></p>
             </div>
         </div>
@@ -65,26 +77,30 @@
 <script>
 function openLightbox(element) {
     const img = element.querySelector('img');
+    const video = element.querySelector('video');
     const title = element.querySelector('.card-title').textContent;
 
     const modalImage = document.getElementById('modalImage');
+    const modalVideo = document.getElementById('modalVideo');
     const modalCaption = document.getElementById('modalCaption');
     const modal = new bootstrap.Modal(document.getElementById('galleryModal'));
 
-    modalImage.src = img.src;
+    modalImage.style.display = "none";
+    modalVideo.style.display = "none";
+
+    if (img) {
+        modalImage.src = img.src;
+        modalImage.style.display = "block";
+    }
+
+    if (video) {
+        modalVideo.src = video.querySelector('source').src;
+        modalVideo.style.display = "block";
+    }
+
     modalCaption.textContent = title;
     modal.show();
 }
-
-// Open lightbox on image click
-document.addEventListener('DOMContentLoaded', function() {
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    galleryItems.forEach(item => {
-        item.addEventListener('click', function(e) {
-            e.preventDefault();
-        //    openLightbox(this);
-        });
-    });
-});
 </script>
+
 {% endblock %}

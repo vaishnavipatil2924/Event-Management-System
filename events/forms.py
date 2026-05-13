@@ -1,5 +1,5 @@
 from django import forms
-from .models import CustomEvent
+from .models import CustomEvent, Feedback
 
 
 class CustomEventForm(forms.ModelForm):
@@ -61,16 +61,15 @@ class CustomEventForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         # Make all fields optional initially
         for field in self.fields:
-            if field not in ['existing_event', 'customize_own']:
+            if field not in ['customize_own']:
                 self.fields[field].required = False
 
     def clean(self):
         cleaned_data = super().clean()
-        existing_event = cleaned_data.get('existing_event')
         customize_own = cleaned_data.get('customize_own')
 
-        if not existing_event and not customize_own:
-            raise forms.ValidationError("Please either select an existing event or choose to customize your own.")
+       
+       
 
         if customize_own:
             # Make required fields required when customizing
@@ -81,3 +80,23 @@ class CustomEventForm(forms.ModelForm):
                     self.add_error(field, f"This field is required when customizing your event.")
 
         return cleaned_data
+
+
+class FeedbackForm(forms.ModelForm):
+    rating = forms.ChoiceField(
+        choices=[(1, '1'), (2, '2'), (3, '3'), (4, '4'), (5, '5')],
+        widget=forms.RadioSelect(attrs={'class': 'rating-radio'})
+    )
+    comments = forms.CharField(
+        widget=forms.Textarea(attrs={
+            'class': 'form-control',
+            'rows': 4,
+            'placeholder': 'Tell us what you liked or what we can improve...'
+        }),
+        required=True,
+        label='Feedback'
+    )
+
+    class Meta:
+        model = Feedback
+        fields = ['rating', 'comments']
