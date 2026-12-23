@@ -13,7 +13,15 @@ SECRET_KEY = 'django-insecure-v3tbut0i76lt^+h2jc6az$#1*hi^@j#@f18miimccz=x%^_1%q
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'https://shree-datt-events-lo4q.onrender.com']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+
+import os
+
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 
 # Application definition
